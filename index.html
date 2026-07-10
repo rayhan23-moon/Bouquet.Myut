@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blossom & Co. — Buket Bunga Segar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DESAIN TOKEN — warna, font, dan ukuran dasar. Aman untuk disesuaikan.
+   ===================================================================== */
+:root{
+  --cream:#FBF5EC;
+  --cream-deep:#F3E9DB;
+  --rose:#A8455E;
+  --rose-dark:#7C2F45;
+  --rose-soft:#E9C2CB;
+  --sage:#7C8B6F;
+  --sage-dark:#5C6950;
+  --gold:#C6A15B;
+  --ink:#2B241F;
+  --ink-soft:#6b5f57;
+  --white:#FFFFFF;
+  --radius-s:10px;
+  --radius-m:18px;
+  --radius-l:28px;
+  --shadow:0 20px 45px -25px rgba(43,36,31,0.35);
+  --font-display:'Fraunces', serif;
+  --font-body:'Jost', sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3{font-family:var(--font-display);margin:0;font-weight:600;}
+.eyebrow{
+  font-family:var(--font-body);
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:.72rem;
+  color:var(--rose);
+  font-weight:500;
+}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 28px;border-radius:999px;border:none;
+  font-size:.95rem;font-weight:500;letter-spacing:.01em;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.btn-primary{background:var(--rose);color:var(--white);box-shadow:0 14px 30px -12px rgba(168,69,94,.55);}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.7);}
+.btn-outline:hover{background:rgba(255,255,255,.15);}
+.btn-ghost{background:var(--cream-deep);color:var(--ink);}
+.btn-ghost:hover{background:var(--rose-soft);}
+.btn-wa{background:#1F7A5C;color:#fff;}
+.btn-wa:hover{background:#175f47;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  padding:20px 0;transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+}
+.navbar.scrolled{background:rgba(251,245,236,.92);backdrop-filter:blur(10px);box-shadow:0 8px 30px -20px rgba(0,0,0,.4);padding:12px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--white);display:flex;align-items:center;gap:8px;transition:color .35s ease;}
+.navbar.scrolled .logo{color:var(--rose-dark);}
+.nav-links{display:flex;gap:32px;list-style:none;margin:0;padding:0;}
+.nav-links a{color:rgba(255,255,255,.9);font-size:.92rem;font-weight:400;position:relative;padding-bottom:4px;transition:color .35s ease;}
+.navbar.scrolled .nav-links a{color:var(--ink);}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;transition:width .25s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:18px;}
+.cart-btn{position:relative;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.5);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:all .35s ease;}
+.navbar.scrolled .cart-btn{background:var(--cream-deep);border-color:transparent;color:var(--rose-dark);}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#fff;font-size:.68rem;min-width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.nav-toggle{display:none;background:none;border:none;color:#fff;}
+.navbar.scrolled .nav-toggle{color:var(--ink);}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.hero-content{position:relative;z-index:2;max-width:640px;color:#fff;padding-top:80px;}
+.hero-content h1{font-size:clamp(2.6rem,5.4vw,4.3rem);line-height:1.05;margin:14px 0 20px;}
+.hero-content h1 em{font-style:italic;color:var(--rose-soft);}
+.hero-content p{font-size:1.08rem;line-height:1.65;color:rgba(255,255,255,.88);max-width:480px;margin-bottom:34px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:#fff;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.hero-scroll span{width:1px;height:34px;background:rgba(255,255,255,.6);animation:scrollpulse 1.8s infinite;}
+@keyframes scrollpulse{0%{transform:scaleY(.3);opacity:.4;}50%{transform:scaleY(1);opacity:1;}100%{transform:scaleY(.3);opacity:.4;}}
+
+/* ---------- MARQUEE STRIP ---------- */
+.strip{background:var(--rose-dark);color:var(--rose-soft);overflow:hidden;padding:13px 0;white-space:nowrap;}
+.strip-track{display:inline-flex;gap:48px;animation:marquee 26s linear infinite;font-family:var(--font-display);font-style:italic;font-size:1rem;}
+.strip-track span{display:inline-flex;align-items:center;gap:48px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- SECTIONS GENERAL ---------- */
+section{padding:100px 0;}
+.section-head{max-width:600px;margin:0 auto 56px;text-align:center;}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-top:10px;}
+.section-head p{color:var(--ink-soft);margin-top:14px;line-height:1.7;}
+
+/* ---------- ABOUT / FEATURES ---------- */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.about-img{position:relative;border-radius:var(--radius-l);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;}
+.about-img img{width:100%;height:100%;object-fit:cover;}
+.about-text h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:10px 0 18px;}
+.about-text p{color:var(--ink-soft);line-height:1.75;margin-bottom:28px;}
+.feature-list{display:grid;gap:20px;}
+.feature-item{display:flex;gap:16px;align-items:flex-start;}
+.feature-icon{width:44px;height:44px;border-radius:50%;background:var(--cream-deep);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem;}
+.feature-item h4{font-family:var(--font-body);font-weight:600;margin:0 0 4px;font-size:1rem;}
+.feature-item p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.5;}
+
+/* ---------- PRODUCTS ---------- */
+.products{background:var(--cream);}
+.category-filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:44px;}
+.cat-btn{padding:10px 22px;border-radius:999px;border:1.5px solid var(--rose-soft);background:transparent;color:var(--rose-dark);font-size:.88rem;transition:all .25s ease;}
+.cat-btn.active,.cat-btn:hover{background:var(--rose);border-color:var(--rose);color:#fff;}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.product-card{background:var(--white);border-radius:var(--radius-m);overflow:hidden;box-shadow:0 18px 40px -28px rgba(43,36,31,.5);transition:transform .35s ease, box-shadow .35s ease;display:flex;flex-direction:column;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -24px rgba(43,36,31,.55);}
+.product-media{position:relative;aspect-ratio:1/1;overflow:hidden;}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.product-card:hover .product-media img{transform:scale(1.07);}
+.price-tag{
+  position:absolute;left:16px;bottom:-2px;background:var(--gold);color:#fff;
+  padding:9px 16px 11px;font-family:var(--font-display);font-weight:600;font-size:.95rem;
+  clip-path:polygon(0 0,100% 0,100% 78%,92% 100%,8% 100%,0 78%);
+  box-shadow:0 8px 16px -8px rgba(0,0,0,.4);
+}
+.product-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1;}
+.product-cat{font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:var(--sage-dark);font-weight:500;margin-bottom:6px;}
+.product-body h3{font-size:1.15rem;margin-bottom:8px;}
+.product-body p{color:var(--ink-soft);font-size:.88rem;line-height:1.55;margin:0 0 18px;flex:1;}
+.add-btn{width:100%;background:var(--ink);color:#fff;border-radius:var(--radius-s);padding:12px;font-size:.88rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s ease;}
+.add-btn:hover{background:var(--rose);}
+
+/* ---------- CTA WHATSAPP BAND ---------- */
+.wa-band{background:linear-gradient(120deg,var(--sage-dark),var(--sage));color:#fff;text-align:center;}
+.wa-band h2{color:#fff;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:16px;}
+.wa-band p{max-width:560px;margin:0 auto 30px;color:rgba(255,255,255,.9);line-height:1.7;}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:rgba(255,255,255,.75);padding:64px 0 26px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:40px;}
+.footer-grid h4{color:#fff;font-family:var(--font-body);font-weight:600;margin-bottom:16px;font-size:.95rem;letter-spacing:.03em;}
+.footer-grid p, .footer-grid a{font-size:.88rem;line-height:1.9;color:rgba(255,255,255,.68);}
+.footer-brand{font-family:var(--font-display);font-size:1.3rem;color:#fff;margin-bottom:14px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;text-align:center;font-size:.8rem;color:rgba(255,255,255,.45);}
+
+/* ---------- FLOATING WHATSAPP BUTTON ---------- */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;z-index:70;
+  background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -10px rgba(37,211,102,.65);
+  animation:pulse 2.6s infinite;
+}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55);}70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+
+/* ---------- CART DRAWER ---------- */
+.overlay{position:fixed;inset:0;background:rgba(43,36,31,.5);opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:80;}
+.overlay.active{opacity:1;pointer-events:auto;}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:420px;max-width:92vw;background:var(--cream);
+  z-index:90;transform:translateX(100%);transition:transform .4s cubic-bezier(.25,.8,.3,1);
+  display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);
+}
+.drawer.active{transform:translateX(0);}
+.drawer-head{padding:24px 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--cream-deep);}
+.drawer-head h3{font-size:1.3rem;}
+.close-btn{background:var(--cream-deep);border:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--ink);}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 26px;}
+.cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--cream-deep);}
+.cart-item img{width:72px;height:72px;object-fit:cover;border-radius:var(--radius-s);flex-shrink:0;}
+.cart-item-info{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+.cart-item-info h4{font-family:var(--font-body);font-weight:500;font-size:.95rem;margin:0;}
+.cart-item-price{font-size:.85rem;color:var(--rose-dark);font-weight:600;}
+.qty-control{display:flex;align-items:center;gap:10px;margin-top:4px;}
+.qty-control button{width:26px;height:26px;border-radius:50%;border:1px solid var(--ink-soft);background:transparent;font-size:.9rem;color:var(--ink);display:flex;align-items:center;justify-content:center;}
+.qty-control span{min-width:18px;text-align:center;font-size:.9rem;}
+.remove-link{font-size:.78rem;color:var(--ink-soft);text-decoration:underline;align-self:flex-start;margin-top:4px;}
+.empty-cart{text-align:center;padding:60px 10px;color:var(--ink-soft);}
+.empty-cart .emoji{font-size:2.6rem;display:block;margin-bottom:14px;}
+.drawer-foot{padding:22px 26px 28px;border-top:1px solid var(--cream-deep);}
+.summary-row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--ink-soft);margin-bottom:8px;}
+.summary-total{display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.25rem;font-weight:600;margin:14px 0 20px;}
+
+/* ---------- CHECKOUT MODAL ---------- */
+.modal{
+  position:fixed;top:0;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;padding:20px;
+}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-card{background:var(--white);border-radius:var(--radius-l);max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:38px 38px 32px;position:relative;box-shadow:0 40px 90px -30px rgba(0,0,0,.5);}
+.modal-close{position:absolute;top:22px;right:22px;background:var(--cream-deep);width:36px;height:36px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;}
+.modal-card h3{font-size:1.6rem;margin-bottom:6px;}
+.modal-card > p.sub{color:var(--ink-soft);font-size:.9rem;margin:0 0 26px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:.85rem;font-weight:500;margin-bottom:7px;color:var(--ink);}
+.form-group input, .form-group textarea, .form-group select{
+  width:100%;padding:12px 14px;border-radius:var(--radius-s);border:1.5px solid var(--cream-deep);
+  font-family:var(--font-body);font-size:.92rem;background:var(--cream);color:var(--ink);
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus{outline:none;border-color:var(--rose);}
+.form-group textarea{resize:vertical;min-height:80px;}
+.payment-options{display:grid;gap:10px;}
+.payment-option{display:flex;align-items:center;gap:10px;border:1.5px solid var(--cream-deep);border-radius:var(--radius-s);padding:12px 14px;font-size:.88rem;cursor:pointer;}
+.payment-option input{width:auto;}
+.checkout-summary{background:var(--cream);border-radius:var(--radius-s);padding:16px 18px;margin:22px 0;font-size:.86rem;}
+.checkout-summary .summary-row{margin-bottom:6px;}
+.order-note{font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:14px;line-height:1.6;}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:14px 26px;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .35s ease;z-index:100;display:flex;align-items:center;gap:10px;
+}
+.toast.active{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr;}
+  .product-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+}
+@media (max-width:640px){
+  .nav-links{position:fixed;top:0;right:0;height:100vh;width:78vw;background:var(--white);flex-direction:column;
+    padding:100px 32px 32px;gap:26px;transform:translateX(100%);transition:transform .35s ease;box-shadow:-10px 0 30px rgba(0,0,0,.15);}
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{color:var(--ink) !important;font-size:1.05rem;}
+  .nav-toggle{display:block !important;}
+  .product-grid{grid-template-columns:1fr;}
+  .hero-actions{flex-direction:column;}
+  .drawer{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     BAGIAN 1: PENGATURAN TOKO (CONFIG)
+     Ganti semua isi di dalam objek CONFIG di bawah ini sesuai kebutuhan.
+     Setiap baris sudah diberi komentar penjelasan dalam Bahasa Indonesia.
+     JANGAN mengedit bagian di bawah "JANGAN EDIT" kecuali Anda memahami JavaScript.
+     ===================================================================== -->
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo" id="logoText">BOUQUET.MYUT.</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
+        🛍️
+        <span class="cart-count" id="cartCount" style="display:none;">0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <p class="eyebrow" style="color:var(--rose-soft);">Toko Bunga Satin, Artificial, Dll Setiap Hari</p>
+    <h1 id="heroTitle">Rangkaian buket yang<br>berbicara <em>tanpa kata</em></h1>
+    <p id="heroSubtitle">Buket bunga yang dirangkai dengan hati, dikirim tepat waktu untuk momen bahagia, ucapan terima kasih, atau sekadar mengatakan "aku sayang kamu".</p>
+    <div class="hero-actions">
+      <a href="#produk" class="btn btn-primary">Lihat Koleksi Buket</a>
+      <a href="#" class="btn btn-outline" id="heroWaBtn">Pesan via WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span></span>Scroll</div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>Buket Bunga Satin Dibuat Setiap Hari &nbsp;✦&nbsp; Pengiriman Via ojek online & offline &nbsp;✦&nbsp; Gratis Pita Ucapan &nbsp;✦&nbsp; Custom Buket Sesuai Request &nbsp;✦</span>
+    <span>Buket Bunga satin Dibuat Setiap Hari &nbsp;✦&nbsp; Pengiriman Via ojek online & offline &nbsp;✦&nbsp; Gratis Pita Ucapan &nbsp;✦&nbsp; Custom Buket Sesuai Request &nbsp;✦</span>
+  </div>
+</div>
+
+<section class="about" id="tentang">
+  <div class="container about-grid">
+    <div class="about-img">
+      <img id="aboutImg" src="" alt="Florist merangkai bunga" onerror="handleImgError(this)">
+    </div>
+    <div class="about-text">
+      <p class="eyebrow">Kenapa Memilih Kami</p>
+      <h2>Dirangkai dengan hati, dikirim dengan cerita</h2>
+      <p>Setiap buket kami dirangkai langsung oleh florist berpengalaman menggunakan bunga yang premium. Kami percaya, buket yang indah bukan cuma soal bunga—tapi juga soal momen yang ingin Anda rayakan.</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">🌷</div>
+          <div><h4>Buket Bunga</h4><p>Dibuat langsung setiap hari.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🚚</div>
+          <div><h4>Pengiriman Bisa Via Ojek Offline, Ojek Online, Dll</h4><p>
+          </h4><p>Pesan hari ini bisa selesai di hari yang sama #tergantung banyaknya pesanan (area wuluhan sekitarnya).</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💌</div>
+          <div><h4>Pita Ucapan Gratis</h4><p>Tulis pesan Anda, kami tuliskan dengan indah di kartu.</p></div>
+          <div class="feature-icon">💌</div>
+          <div><h4>Kartu Ucapan ada tambahan harga</h4><p>Tulis pesan Anda, kami cetak dengan indah di kartu.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="produk">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Koleksi Kami</p>
+      <h2>Buket Favorit Pelanggan</h2>
+      <p>Pilih buket yang paling sesuai dengan momen Anda, lalu pesan langsung lewat WhatsApp.</p>
+    </div>
+    <div class="category-filters" id="categoryFilters"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="wa-band" id="kontak">
+  <div class="container">
+    <p class="eyebrow" style="color:rgba(255,255,255,.85);">Ingin Buket Custom?</p>
+    <h2>Chat kami, ceritakan momen spesialmu</h2>
+    <p>Tim kami siap membantu merancang buket sesuai budget dan tema acara Anda—mulai dari ulang tahun, wisuda, hingga lamaran.</p>
+    <a href="#" class="btn btn-wa" id="bandWaBtn">💬 Chat WhatsApp Sekarang</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand" id="footerBrand">BOUQUET.MYUT.</div>
+        <p id="footerDesc">Toko bunga online yang menghadirkan Buket Bunga untuk setiap momen berharga Anda, dirangkai dengan penuh perhatian oleh florist kami.</p>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <p id="footerAddress">Jl. Tegal Banteng, dusun demangan, desa kesilir</p>
+        <p id="footerHours">Setiap hari, 08.00 – 20.00 WIB</p>
+        <p id="footerPhoneDisplay">WA: 0858-5990-1662</p>
+      </div>
+      <div>
+        <h4>Tautan</h4>
+        <p><a href="#home">Beranda</a></p>
+        <p><a href="#tentang">Tentang Kami</a></p>
+        <p><a href="#produk">Koleksi Buket</a></p>
+        <p><a href="#kontak">Hubungi Kami</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="yearNow"></span> BOUQUET.MYUT. Semua hak dilindungi.</div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" id="floatWaBtn" aria-label="Chat WhatsApp" target="_blank">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4c-4.34 0-7.87 3.53-7.87 7.87 0 1.39.36 2.73 1.05 3.92L4 20l4.34-1.14a7.86 7.86 0 0 0 3.71.94h0c4.34 0 7.87-3.53 7.87-7.87 0-2.1-.82-4.08-2.32-5.61zm-5.55 12.1h0a6.54 6.54 0 0 1-3.33-.91l-.24-.14-2.48.65.66-2.42-.16-.25a6.52 6.52 0 0 1-1-3.48c0-3.61 2.94-6.55 6.56-6.55 1.75 0 3.4.68 4.63 1.92a6.5 6.5 0 0 1 1.92 4.64c0 3.62-2.94 6.54-6.56 6.54zm3.6-4.9c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.19-.5.64-.62.78-.11.13-.23.15-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.17-1.09-1.37-.11-.2-.01-.3.09-.4.09-.1.2-.23.3-.34.1-.11.13-.19.2-.33.07-.13.03-.25-.02-.34-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.37c-.13 0-.34.05-.52.24-.18.19-.68.66-.68 1.62 0 .95.7 1.87.8 2 .1.13 1.37 2.1 3.33 2.94.46.2.83.32 1.11.41.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Keranjang Anda</h3>
+    <button class="close-btn" id="closeCart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeCheckout">✕</button>
+    <h3>Lengkapi Data Pemesanan</h3>
+    <p class="sub">Isi data di bawah ini, lalu pesanan akan dikirim otomatis ke WhatsApp toko kami.</p>
+    <form id="checkoutForm">
+      <div class="form-group">
+        <label for="custName">Nama Lengkap</label>
+        <input type="text" id="custName" required placeholder="Nama penerima pesanan">
+      </div>
+      <div class="form-group">
+        <label for="custPhone">Nomor WhatsApp Anda</label>
+        <input type="tel" id="custPhone" required placeholder="08xxxxxxxxxx">
+      </div>
+      <div class="form-group">
+        <label for="custAddress">Alamat Pengiriman Lengkap</label>
+        <textarea id="custAddress" required placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan, kota, patokan"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="custDate">Tanggal & Waktu Pengiriman</label>
+        <input type="datetime-local" id="custDate" required>
+      </div>
+      <div class="form-group">
+        <label>Metode Pembayaran</label>
+        <div class="payment-options" id="paymentOptions"></div>
+      </div>
+      <div class="form-group">
+        <label for="custNote">Catatan Tambahan (opsional)</label>
+        <textarea id="custNote" placeholder="Contoh: pesan di kartu ucapan, permintaan warna, dll."></textarea>
+      </div>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <button type="submit" class="btn btn-wa" style="width:100%;">💬 Kirim Pesanan via WhatsApp</button>
+      <p class="order-note">Setelah tombol ditekan, WhatsApp akan terbuka dengan rincian pesanan yang sudah terisi otomatis. Anda tinggal menekan tombol kirim.</p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Ditambahkan ke keranjang</div>
+
+<script>
+/* =====================================================================
+   BAGIAN 2: PENGATURAN UTAMA — SILAKAN EDIT BAGIAN INI
+   Ini adalah SATU-SATUNYA bagian yang perlu Anda ubah untuk kustomisasi
+   sehari-hari: nama toko, nomor WhatsApp, produk, harga, gambar, dll.
+   ===================================================================== */
+const CONFIG = {
+  toko: {
+    // Nama toko yang muncul di navbar & footer
+    nama: "BOUQUET.MYUT",
+    // Judul besar di halaman utama (boleh pakai tag <em>...</em> untuk teks miring berwarna)
+    heroTitle: "Rangkaian yang<br>berbicara <em>tanpa kata</em>",
+    // Sub-judul di bawah judul besar
+    heroSubtitle: "Buket bunga yang dirangkai dengan hati, dikirim tepat waktu untuk momen bahagia, ucapan terima kasih, atau sekadar mengatakan \"aku sayang kamu\".",
+    // Deskripsi singkat toko untuk footer
+    deskripsi: "Toko bunga online yang menghadirkan Berbagai macam buket untuk setiap momen berharga Anda, dirangkai dengan penuh perhatian oleh florist kami.",
+    alamat: "Jl. Tegal Banteng, dusun demangan, desa kesilir",
+    jamOperasional: "Setiap hari, 08.00 – 20.00 WIB",
+    // PENTING: Nomor WhatsApp toko dalam format INTERNASIONAL tanpa "+", tanpa spasi, tanpa strip.
+    // Contoh: nomor 0812-3456-7890 ditulis menjadi 6281234567890
+    nomorWhatsApp: "6285859901662",
+    // Nomor yang ditampilkan ke pembeli (boleh pakai format biasa)
+    nomorWhatsAppDisplay: "0812-3456-7890",
+    // FOTO BACKGROUND di halaman paling atas (hero). Ganti dengan link foto Anda sendiri.
+    // Tips: pakai foto landscape (lebih lebar dari tinggi) resolusi minimal 1600px agar tidak pecah.
+    heroBackgroundImage: "https://i.ibb.co/chrN07MP/IMG-20260709-WA0007-1.jpg",
+    // Foto di section "Tentang Kami" (foto florist merangkai bunga)
+    aboutImage: "https://images.unsplash.com/photo-1523694576729-3643a5ded847?auto=format&fit=crop&w=900&q=80",
+  },
+
+  // Biaya ongkos kirim flat (isi 0 jika gratis / dihitung manual saat chat)
+  ongkosKirim: "Tergantung jarak",
+
+  // Daftar metode pembayaran yang bisa dipilih pembeli saat checkout
+  metodePembayaran: [
+    "Transfer Bank BCA Uut Dewi Utari — 332-089-2707",
+    "QRIS",
+    "COD (Bayar di Tempat saat barang sampai)"
+  ],
+
+  // ---------------------------------------------------------------------
+  // DAFTAR PRODUK / BUKET
+  // Untuk MENAMBAH buket baru: salin satu blok { ... } lalu tempel di bawahnya,
+  // ubah id menjadi angka unik yang belum dipakai.
+  // Untuk MENGHAPUS buket: hapus satu blok { ... } beserta koma setelahnya.
+  // gambar: bisa memakai link foto dari internet, atau upload foto ke Google
+  // Drive/Imgur/hosting lalu tempel link "direct image"-nya di sini.
+  // ---------------------------------------------------------------------
+  produk: [
+    {
+      id: 1,
+      nama: "Mawar Merah Klasik",
+      kategori: "Mawar",
+      harga: 185000,
+      gambar: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=800&q=80",
+      deskripsi: "12 tangkai mawar merah segar dibalut kertas kraft elegan, cocok untuk momen romantis."
+    },
+    {
+      id: 2,
+      nama: "Buket Pastel Dreamy",
+      kategori: "Pastel",
+      harga: 165000,
+      gambar: "https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=800&q=80",
+      deskripsi: "Perpaduan baby breath, mawar pastel, dan daun eukaliptus untuk kesan lembut."
+    },
+    {
+      id: 3,
+      nama: "Sunflower Sunshine",
+      kategori: "Mixed",
+      harga: 150000,
+      gambar: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80",
+      deskripsi: "Bunga matahari ceria dipadu daisy putih, cocok untuk hadiah penyemangat."
+    },
+    {
+      id: 4,
+      nama: "Mawar Putih Elegance",
+      kategori: "Mawar",
+      harga: 195000,
+      gambar: "https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=800&q=80",
+      deskripsi: "Buket mawar putih premium untuk acara formal dan momen berkesan."
+    },
+    {
+      id: 5,
+      nama: "Mixed Garden Bouquet",
+      kategori: "Mixed",
+      harga: 220000,
+      gambar: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80",
+      deskripsi: "Kombinasi mawar, lily, dan bunga musiman pilihan florist kami."
+    },
+    {
+      id: 6,
+      nama: "Preserved Rose Box",
+      kategori: "Preserved",
+      harga: 275000,
+      gambar: "https://images.unsplash.com/photo-1455659817273-f96807779a8a?auto=format&fit=crop&w=800&q=80",
+      deskripsi: "Mawar preserved tahan hingga 1 tahun, dikemas dalam box eksklusif."
+    }
+  ]
+};
+
+/* =====================================================================
+   ⚠️ JANGAN EDIT DI BAWAH INI KECUALI ANDA SUDAH TERBIASA DENGAN JAVASCRIPT.
+   Bagian di bawah adalah logika fungsional website (keranjang, checkout,
+   integrasi WhatsApp). Mengubahnya tanpa memahami JS berisiko membuat
+   website tidak berjalan dengan semestinya.
+   ===================================================================== */
+
+// ---------- Terapkan CONFIG ke elemen halaman ----------
+document.getElementById('logoText').textContent = CONFIG.toko.nama;
+document.getElementById('footerBrand').textContent = CONFIG.toko.nama;
+document.getElementById('heroTitle').innerHTML = CONFIG.toko.heroTitle;
+document.getElementById('heroSubtitle').textContent = CONFIG.toko.heroSubtitle;
+document.getElementById('footerDesc').textContent = CONFIG.toko.deskripsi;
+document.getElementById('footerAddress').textContent = CONFIG.toko.alamat;
+document.getElementById('footerHours').textContent = CONFIG.toko.jamOperasional;
+document.getElementById('footerPhoneDisplay').textContent = "WA: " + CONFIG.toko.nomorWhatsAppDisplay;
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+// Terapkan foto background hero (dengan overlay gradasi gelap agar teks tetap terbaca)
+document.querySelector('.hero').style.backgroundImage =
+  `linear-gradient(180deg, rgba(43,26,32,.35), rgba(43,26,32,.65)), url('${CONFIG.toko.heroBackgroundImage}')`;
+
+// Terapkan foto section "Tentang Kami"
+document.getElementById('aboutImg').src = CONFIG.toko.aboutImage;
+
+function waLink(message){
+  return `https://wa.me/${CONFIG.toko.nomorWhatsApp}?text=${encodeURIComponent(message)}`;
+}
+const defaultWaMsg = `Halo ${CONFIG.toko.nama.replace(/[^\w\s&]/g,'').trim()}, saya ingin bertanya tentang buket bunga.`;
+['heroWaBtn','bandWaBtn','floatWaBtn'].forEach(id=>{
+  const el = document.getElementById(id);
+  el.href = waLink(defaultWaMsg);
+  el.target = "_blank";
+});
+
+// ---------- Format Rupiah ----------
+function formatRupiah(num){
+  return "Rp" + num.toLocaleString('id-ID');
+}
+
+// ---------- Fallback gambar jika link foto rusak/tidak bisa dimuat ----------
+function handleImgError(img){
+  img.onerror = null;
+  img.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='#F3E9DB'/><text x='50%' y='50%' font-size='60' text-anchor='middle' dominant-baseline='middle'>🌸</text></svg>`
+  );
+}
+
+// ---------- Render kategori filter ----------
+const categories = ["Semua", ...new Set(CONFIG.produk.map(p=>p.kategori))];
+const categoryFilters = document.getElementById('categoryFilters');
+let activeCategory = "Semua";
+categories.forEach(cat=>{
+  const btn = document.createElement('button');
+  btn.className = 'cat-btn' + (cat === activeCategory ? ' active' : '');
+  btn.textContent = cat;
+  btn.addEventListener('click', ()=>{
+    activeCategory = cat;
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts();
+  });
+  categoryFilters.appendChild(btn);
+});
+
+// ---------- Render produk ----------
+const productGrid = document.getElementById('productGrid');
+function renderProducts(){
+  productGrid.innerHTML = "";
+  const list = activeCategory === "Semua" ? CONFIG.produk : CONFIG.produk.filter(p=>p.kategori === activeCategory);
+  list.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="product-media">
+        <img src="${p.gambar}" alt="${p.nama}" onerror="handleImgError(this)">
+        <div class="price-tag">${formatRupiah(p.harga)}</div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.kategori}</div>
+        <h3>${p.nama}</h3>
+        <p>${p.deskripsi}</p>
+        <button class="add-btn" data-id="${p.id}">+ Tambah ke Keranjang</button>
+      </div>
+    `;
+    productGrid.appendChild(card);
+  });
+  document.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> addToCart(parseInt(btn.dataset.id)));
+  });
+}
+renderProducts();
+
+// ---------- State keranjang (disimpan di localStorage agar tidak hilang saat refresh) ----------
+let cart = JSON.parse(localStorage.getItem('blossom_cart') || '[]');
+
+function saveCart(){
+  localStorage.setItem('blossom_cart', JSON.stringify(cart));
+  renderCart();
+  updateCartCount();
+}
+
+function addToCart(id){
+  const existing = cart.find(item=>item.id === id);
+  if(existing){ existing.qty += 1; } else { cart.push({id, qty:1}); }
+  saveCart();
+  showToast("✅ Ditambahkan ke keranjang");
+}
+
+function updateQty(id, delta){
+  const item = cart.find(i=>i.id === id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0){ cart = cart.filter(i=>i.id !== id); }
+  saveCart();
+}
+
+function removeItem(id){
+  cart = cart.filter(i=>i.id !== id);
+  saveCart();
+}
+
+function updateCartCount(){
+  const totalQty = cart.reduce((sum,i)=>sum+i.qty,0);
+  const countEl = document.getElementById('cartCount');
+  if(totalQty > 0){ countEl.style.display='flex'; countEl.textContent = totalQty; }
+  else { countEl.style.display='none'; }
+}
+
+function getCartTotals(){
+  let subtotal = 0;
+  cart.forEach(item=>{
+    const p = CONFIG.produk.find(pr=>pr.id === item.id);
+    if(p) subtotal += p.harga * item.qty;
+  });
+  const ongkir = cart.length > 0 ? CONFIG.ongkosKirim : 0;
+  return { subtotal, ongkir, total: subtotal + ongkir };
+}
+
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if(cart.length === 0){
+    body.innerHTML = `<div class="empty-cart"><span class="emoji">🌷</span>Keranjang Anda masih kosong.<br>Yuk pilih buket favoritmu!</div>`;
+    foot.innerHTML = "";
+    return;
+  }
+  body.innerHTML = cart.map(item=>{
+    const p = CONFIG.produk.find(pr=>pr.id === item.id);
+    if(!p) return "";
+    return `
+      <div class="cart-item">
+        <img src="${p.gambar}" alt="${p.nama}" onerror="handleImgError(this)">
+        <div class="cart-item-info">
+          <h4>${p.nama}</h4>
+          <div class="cart-item-price">${formatRupiah(p.harga)}</div>
+          <div class="qty-control">
+            <button onclick="updateQty(${p.id}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="updateQty(${p.id}, 1)">+</button>
+          </div>
+          <a class="remove-link" onclick="removeItem(${p.id})">Hapus</a>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const { subtotal, ongkir, total } = getCartTotals();
+  foot.innerHTML = `
+    <div class="summary-row"><span>Subtotal</span><span>${formatRupiah(subtotal)}</span></div>
+    <div class="summary-row"><span>Ongkos Kirim</span><span>${formatRupiah(ongkir)}</span></div>
+    <div class="summary-total"><span>Total</span><span>${formatRupiah(total)}</span></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="openCheckout()">Lanjutkan ke Checkout</button>
+  `;
+}
+
+// ---------- Drawer keranjang ----------
+const overlay = document.getElementById('overlay');
+const cartDrawer = document.getElementById('cartDrawer');
+document.getElementById('cartBtn').addEventListener('click', ()=>{
+  cartDrawer.classList.add('active');
+  overlay.classList.add('active');
+});
+document.getElementById('closeCart').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', ()=>{ closeDrawer(); closeCheckout(); });
+function closeDrawer(){
+  cartDrawer.classList.remove('active');
+  overlay.classList.remove('active');
+}
+
+// ---------- Modal checkout ----------
+const checkoutModal = document.getElementById('checkoutModal');
+function openCheckout(){
+  if(cart.length === 0) return;
+  closeDrawer();
+  checkoutModal.classList.add('active');
+  overlay.classList.add('active');
+  renderCheckoutSummary();
+}
+function closeCheckout(){
+  checkoutModal.classList.remove('active');
+  overlay.classList.remove('active');
+}
+document.getElementById('closeCheckout').addEventListener('click', closeCheckout);
+
+function renderCheckoutSummary(){
+  const { subtotal, ongkir, total } = getCartTotals();
+  const summary = document.getElementById('checkoutSummary');
+  const rows = cart.map(item=>{
+    const p = CONFIG.produk.find(pr=>pr.id===item.id);
+    return `<div class="summary-row"><span>${p.nama} × ${item.qty}</span><span>${formatRupiah(p.harga*item.qty)}</span></div>`;
+  }).join("");
+  summary.innerHTML = rows +
+    `<div class="summary-row"><span>Ongkos Kirim</span><span>${formatRupiah(ongkir)}</span></div>
+     <div class="summary-total"><span>Total</span><span>${formatRupiah(total)}</span></div>`;
+}
+
+// ---------- Render pilihan metode pembayaran ----------
+const paymentOptions = document.getElementById('paymentOptions');
+CONFIG.metodePembayaran.forEach((method, idx)=>{
+  const label = document.createElement('label');
+  label.className = 'payment-option';
+  label.innerHTML = `<input type="radio" name="payment" value="${method}" ${idx===0 ? 'checked' : ''}> ${method}`;
+  paymentOptions.appendChild(label);
+});
+
+// Atur tanggal minimal pengiriman = hari ini
+const custDateInput = document.getElementById('custDate');
+const now = new Date();
+now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+custDateInput.min = now.toISOString().slice(0,16);
+
+// ---------- Submit form checkout -> buka WhatsApp ----------
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const nama = document.getElementById('custName').value.trim();
+  const telepon = document.getElementById('custPhone').value.trim();
+  const alamat = document.getElementById('custAddress').value.trim();
+  const tanggal = document.getElementById('custDate').value;
+  const catatan = document.getElementById('custNote').value.trim();
+  const payment = document.querySelector('input[name="payment"]:checked').value;
+
+  const tanggalFormatted = tanggal ? new Date(tanggal).toLocaleString('id-ID', {
+    weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit'
+  }) : "-";
+
+  const { subtotal, ongkir, total } = getCartTotals();
+  const itemLines = cart.map(item=>{
+    const p = CONFIG.produk.find(pr=>pr.id===item.id);
+    return `• ${p.nama} x${item.qty} — ${formatRupiah(p.harga * item.qty)}`;
+  }).join("\n");
+
+  const message =
+`Halo ${CONFIG.toko.nama.replace(/[^\w\s&]/g,'').trim()}, saya ingin memesan:
+
+${itemLines}
+
+Subtotal: ${formatRupiah(subtotal)}
+Ongkos Kirim: ${formatRupiah(ongkir)}
+Total: ${formatRupiah(total)}
+
+Data Pemesan:
+Nama: ${nama}
+No. WhatsApp: ${telepon}
+Alamat Pengiriman: ${alamat}
+Tanggal & Waktu Kirim: ${tanggalFormatted}
+Metode Pembayaran: ${payment}
+Catatan: ${catatan || "-"}
+
+Mohon konfirmasi ketersediaan pesanan saya. Terima kasih! 🌸`;
+
+  window.open(waLink(message), '_blank');
+
+  // Kosongkan keranjang setelah pesanan dikirim
+  cart = [];
+  saveCart();
+  closeCheckout();
+  document.getElementById('checkoutForm').reset();
+});
+
+// ---------- Toast notifikasi ----------
+let toastTimeout;
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('active');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=> toast.classList.remove('active'), 2200);
+}
+
+// ---------- Navbar scroll effect ----------
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// ---------- Menu mobile ----------
+const navLinks = document.getElementById('navLinks');
+document.getElementById('navToggle').addEventListener('click', ()=>{
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> navLinks.classList.remove('open')));
+
+// ---------- Inisialisasi tampilan awal ----------
+updateCartCount();
+renderCart();
+</script>
+</body>
+</html>
